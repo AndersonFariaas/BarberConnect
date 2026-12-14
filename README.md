@@ -250,7 +250,7 @@ Os testes de integração nunca usam o banco de desenvolvimento, e os do fronten
 | 3 · Backend | ✔ Concluída e aprovada |
 | 4 · Frontend | ✔ Concluída e aprovada |
 | 5 · Integração | ✔ Concluída e aprovada — 16 passos do roteiro aprovados ([registro](docs/aceitacao.md)) |
-| 6 · Revisão e entrega | ✔ Concluída, aguardando aprovação — revisão de código, segurança e dependências, responsividade, documentação, ambiente de demonstração e instalação do zero ([registro](docs/planejamento.md#12-registro-da-fase-6--revisão-e-entrega)) |
+| 6 · Revisão e entrega | ✔ Concluída e aprovada — revisão de código, segurança e dependências, responsividade, documentação, ambiente de demonstração e instalação do zero ([registro](docs/planejamento.md#12-registro-da-fase-6--revisão-e-entrega)) |
 
 ## Documentação
 

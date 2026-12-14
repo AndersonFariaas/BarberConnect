@@ -1,6 +1,6 @@
 # BarberConnect — Relatório da Fase 1 (Planejamento)
 
-> 13/12/2026 · Atualizado em 14/12/2026 · Status: **Fases 1 a 5 aprovadas · Fase 6 (revisão e entrega) concluída e verificada, aguardando aprovação** (registros nas seções 8 a 12)
+> 13/12/2026 · Atualizado em 14/12/2026 · Status: **Fases 1 a 6 aprovadas — projeto concluído** (registros nas seções 8 a 12)
 
 ## 1. Índice da entrega
 
