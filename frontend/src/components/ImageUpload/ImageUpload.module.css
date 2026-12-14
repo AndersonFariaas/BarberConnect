@@ -1,0 +1,15 @@
+.upload { display: grid; gap: var(--esp-4); }
+.previa { width: 100%; max-width: 320px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio); background: var(--cor-cinza-claro); }
+.controles { display: flex; flex-direction: column; gap: var(--esp-2); align-items: flex-start; min-width: 0; }
+.controles input[type='file'] { max-width: 100%; font-size: var(--texto-sm); }
+/* o botão nativo de escolher arquivo ganha a mesma área de toque dos outros botões (≥ 44 px) */
+.controles input[type='file']::file-selector-button {
+  min-height: var(--alvo-toque); margin-right: var(--esp-3); padding: 0 var(--esp-4); cursor: pointer;
+  border: 1px solid var(--cor-cinza-borda); border-radius: var(--raio); background: var(--cor-branco);
+  color: var(--cor-cinza-escuro); font: inherit; font-weight: 600;
+}
+.controles input[type='file']::file-selector-button:hover { border-color: var(--cor-cinza-escuro); }
+.rotulo { font-weight: 600; font-size: var(--texto-sm); }
+.dica { font-size: var(--texto-xs); color: var(--cor-cinza-texto); }
+.erro { font-size: var(--texto-sm); color: var(--cor-erro-texto); }
+@media (min-width: 640px) { .upload { grid-template-columns: 320px 1fr; align-items: start; } }

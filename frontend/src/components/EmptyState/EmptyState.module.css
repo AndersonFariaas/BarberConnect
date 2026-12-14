@@ -1,0 +1,5 @@
+.vazio { text-align: center; padding: var(--esp-10) var(--esp-4); display: flex; flex-direction: column; align-items: center; gap: var(--esp-2); }
+.icone { font-size: 2rem; color: var(--cor-dourado-texto); }
+.titulo { font-weight: 600; font-size: var(--texto-lg); }
+.descricao { color: var(--cor-cinza-texto); max-width: 46ch; }
+.acao { margin-top: var(--esp-3); }

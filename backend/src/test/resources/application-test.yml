@@ -1,0 +1,16 @@
+# Perfil "test": usado somente pelos testes automatizados (Testcontainers fornece o banco).
+# A chave JWT abaixo é exclusiva dos testes e não protege nenhum ambiente real.
+app:
+  jwt:
+    secret: YmFyYmVyY29ubmVjdC1jaGF2ZS1leGNsdXNpdmEtZG9zLXRlc3Rlcy1hdXRvbWF0aXphZG9z
+    expiracao-minutos: 10080      # 7 dias: os testes avançam o relógio por alguns dias
+  seguranca:
+    bcrypt-custo: 4               # mínimo do BCrypt: só para acelerar os testes
+    cadastro:
+      max-tentativas: 1000        # o limitador de cadastro tem teste unitário próprio
+  upload:
+    diretorio: ${java.io.tmpdir}/barberconnect-testes-uploads
+
+logging:
+  level:
+    com.barberconnect: info

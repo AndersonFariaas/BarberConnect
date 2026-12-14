@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Barbeiro
+    Barbeiro --> Servico: escolhe barbeiro
+    Servico --> Data: escolhe serviço (vê preço/duração)
+    Data --> Horario: escolhe data disponível
+    Horario --> Revisao: escolhe horário
+    Revisao --> Login: não autenticado
+    Login --> Revisao: autenticado (seleção restaurada)
+    Revisao --> Sucesso: 201 CONFIRMED
+    Revisao --> Horario: 409 horário tomado
+    Revisao --> Revisao: 422 regra (mensagem)
+    Sucesso --> [*]
+    Servico --> Barbeiro: voltar
+    Data --> Servico: voltar
+    Horario --> Data: voltar

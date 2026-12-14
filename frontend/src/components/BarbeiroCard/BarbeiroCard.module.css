@@ -1,0 +1,9 @@
+.card { display: flex; gap: var(--esp-3); align-items: flex-start; text-align: left; background: var(--cor-branco); border: 1px solid var(--cor-cinza-borda); border-radius: var(--raio-lg); padding: var(--esp-4); width: 100%; }
+.opcao:hover { border-color: var(--cor-dourado-texto); }
+.escolhido, .escolhido:hover { border-color: var(--cor-grafite); box-shadow: inset 0 0 0 1px var(--cor-grafite); background: var(--cor-dourado-claro); }
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--cor-grafite); color: var(--cor-dourado); display: grid; place-items: center; font-weight: 700; flex-shrink: 0; }
+.texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nome { font-weight: 600; }
+.especialidade { font-size: var(--texto-sm); color: var(--cor-dourado-texto); font-weight: 600; }
+.descricao { font-size: var(--texto-sm); color: var(--cor-cinza-texto); }
+.servicos { font-size: var(--texto-xs); color: var(--cor-cinza-texto); }

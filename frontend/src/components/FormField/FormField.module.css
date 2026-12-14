@@ -1,0 +1,15 @@
+.campo { display: flex; flex-direction: column; gap: var(--esp-1); min-width: 0; }
+.rotulo { font-weight: 600; font-size: var(--texto-sm); }
+.obrigatorio { color: var(--cor-erro-texto); }
+.entrada {
+  width: 100%; min-height: var(--alvo-toque); padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--cor-cinza-borda); border-radius: var(--raio); background: var(--cor-branco); color: var(--cor-cinza-escuro);
+}
+textarea.entrada { resize: vertical; }
+.entrada:hover { border-color: #9ca3af; }
+.entrada:focus-visible { border-color: var(--cor-dourado-texto); }
+.entrada[aria-invalid='true'] { border-color: var(--cor-erro); }
+.dica { font-size: var(--texto-xs); color: var(--cor-cinza-texto); }
+.erro { font-size: var(--texto-sm); color: var(--cor-erro-texto); }
+.checkbox { display: flex; gap: var(--esp-2); align-items: flex-start; font-size: var(--texto-sm); min-height: 32px; }
+.checkbox input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--cor-dourado-texto); flex-shrink: 0; }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Ilustração de barbearia">
+  <rect width="640" height="360" fill="#202020"/>
+  <rect x="0" y="250" width="640" height="110" fill="#151515"/>
+  <rect x="280" y="70" width="80" height="200" rx="40" fill="#f3f4f6"/>
+  <clipPath id="poste"><rect x="280" y="70" width="80" height="200" rx="40"/></clipPath>
+  <g clip-path="url(#poste)" fill="#c8a45d">
+    <path d="M260 90 380 30v28L260 118z"/><path d="M260 150 380 90v28L260 178z"/>
+    <path d="M260 210 380 150v28L260 238z"/><path d="M260 270 380 210v28L260 298z"/>
+  </g>
+  <rect x="270" y="56" width="100" height="18" rx="9" fill="#343434"/>
+  <rect x="270" y="266" width="100" height="18" rx="9" fill="#343434"/>
+</svg>

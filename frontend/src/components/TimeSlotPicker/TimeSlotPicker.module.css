@@ -1,0 +1,7 @@
+.periodos { display: flex; flex-direction: column; gap: var(--esp-4); }
+.periodo { border: 0; padding: 0; }
+.periodo legend { font-weight: 600; font-size: var(--texto-sm); color: var(--cor-cinza-texto); margin-bottom: var(--esp-2); }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: var(--esp-2); }
+.horario { min-height: var(--alvo-toque); border-radius: var(--raio); border: 1px solid var(--cor-cinza-borda); background: var(--cor-branco); font-weight: 600; font-variant-numeric: tabular-nums; }
+.horario:hover { border-color: var(--cor-dourado-texto); }
+.escolhido, .escolhido:hover { background: var(--cor-grafite); border-color: var(--cor-grafite); color: var(--cor-branco); }

@@ -1,0 +1,1 @@
+.paginacao { display: flex; align-items: center; justify-content: center; gap: var(--esp-4); margin-top: var(--esp-6); font-size: var(--texto-sm); color: var(--cor-cinza-texto); }

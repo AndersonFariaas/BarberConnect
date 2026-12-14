@@ -1,0 +1,8 @@
+.card { display: flex; justify-content: space-between; gap: var(--esp-4); align-items: flex-start; text-align: left; width: 100%; background: var(--cor-branco); border: 1px solid var(--cor-cinza-borda); border-radius: var(--raio-lg); padding: var(--esp-4); }
+.opcao:hover { border-color: var(--cor-dourado-texto); }
+.escolhido, .escolhido:hover { border-color: var(--cor-grafite); box-shadow: inset 0 0 0 1px var(--cor-grafite); background: var(--cor-dourado-claro); }
+.texto { display: flex; flex-direction: column; gap: 2px; }
+.nome { font-weight: 600; }
+.descricao { font-size: var(--texto-sm); color: var(--cor-cinza-texto); }
+.duracao { font-size: var(--texto-xs); color: var(--cor-cinza-texto); }
+.preco { font-weight: 700; white-space: nowrap; }

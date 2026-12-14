@@ -1,0 +1,18 @@
+# Perfil de desenvolvimento local. Lê o .env da raiz do repositório (se existir)
+# e carrega os dados de demonstração (database/seeds) depois das migrations.
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+  flyway:
+    locations: classpath:db/migration,classpath:db/seeds
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.barberconnect: debug

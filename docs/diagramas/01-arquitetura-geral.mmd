@@ -1,0 +1,14 @@
+flowchart LR
+    U["Navegador<br/>(desktop, tablet, smartphone)"] --> FE["Frontend SPA<br/>React + Vite + React Router"]
+    FE -- "HTTP/REST · JSON<br/>Authorization: Bearer JWT" --> API
+    subgraph API["Backend · Spring Boot 3.5 (Java 21+)"]
+        direction TB
+        SEC["Spring Security<br/>CORS · JWT · regras por rota"] --> CTRL["Controllers<br/>(DTOs + Bean Validation)"]
+        CTRL --> SVC["Services<br/>(regras de negócio, transações, autorização por propriedade)"]
+        SVC --> REPO["Repositories<br/>(Spring Data JPA)"]
+        EXC["GlobalExceptionHandler<br/>(ProblemDetail)"] -.-> CTRL
+    end
+    REPO -- "JPA / Hibernate<br/>JDBC (Connector/J)" --> DB[("MySQL 8.4<br/>InnoDB · utf8mb4")]
+    FLY["Flyway<br/>migrations versionadas"] --> DB
+    API --> UP[("Armazenamento local<br/>de imagens (uploads/)")]
+    SW["Swagger UI / OpenAPI<br/>(perfil dev)"] -.-> API

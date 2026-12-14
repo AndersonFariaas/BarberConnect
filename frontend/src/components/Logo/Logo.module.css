@@ -1,0 +1,5 @@
+.logo { display: inline-flex; align-items: center; gap: var(--esp-2); text-decoration: none; font-size: var(--texto-lg); color: var(--cor-cinza-escuro); letter-spacing: -0.01em; min-height: var(--alvo-toque); }
+.logo strong { color: var(--cor-dourado-texto); }
+.claro { color: var(--cor-branco); }
+.claro strong { color: var(--cor-dourado); }
+.logo:hover { color: inherit; }

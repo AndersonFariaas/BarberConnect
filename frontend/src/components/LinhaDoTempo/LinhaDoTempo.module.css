@@ -1,0 +1,12 @@
+.linha { display: flex; flex-direction: column; gap: var(--esp-2); }
+.segmento { display: grid; grid-template-columns: 110px 100px 1fr; gap: var(--esp-3); align-items: center; padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); border-left: 4px solid; font-size: var(--texto-sm); background: var(--cor-branco); }
+.horario { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tipo { font-weight: 600; }
+.detalhe { color: var(--cor-cinza-texto); min-width: 0; overflow-wrap: anywhere; }
+.LIVRE { border-left-color: var(--cor-sucesso); }
+.LIVRE .tipo { color: var(--cor-sucesso-texto); }
+.OCUPADO { border-left-color: var(--cor-dourado); background: var(--cor-dourado-claro); }
+.BLOQUEADO { border-left-color: var(--cor-erro); background: var(--cor-erro-fundo); }
+.BLOQUEADO .tipo { color: var(--cor-erro-texto); }
+.INTERVALO { border-left-color: var(--cor-cinza-borda); background: var(--cor-cinza-claro); }
+@media (max-width: 560px) { .segmento { grid-template-columns: 1fr auto; } .detalhe { grid-column: 1 / -1; } }

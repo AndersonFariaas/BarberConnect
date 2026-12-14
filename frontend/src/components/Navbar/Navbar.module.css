@@ -1,0 +1,12 @@
+.navbar { background: var(--cor-grafite); color: var(--cor-branco); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--cor-cinza-medio); }
+.interno { display: flex; align-items: center; justify-content: space-between; min-height: var(--altura-navbar); gap: var(--esp-4); flex-wrap: wrap; }
+.hamburguer { width: var(--alvo-toque); height: var(--alvo-toque); background: transparent; border: 1px solid var(--cor-cinza-medio); border-radius: var(--raio); color: var(--cor-branco); font-size: 1.3rem; }
+.menu { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: var(--esp-1); padding-bottom: var(--esp-4); }
+.aberto { display: flex; }
+.link { color: #e5e7eb; text-decoration: none; padding: var(--esp-2) var(--esp-3); border-radius: var(--raio); min-height: var(--alvo-toque); display: flex; align-items: center; }
+.link:hover, .link:global(.active) { color: var(--cor-dourado); }
+.perfil { color: #9ca3af; font-size: var(--texto-sm); margin-left: 4px; }
+@media (min-width: 900px) {
+  .hamburguer { display: none; }
+  .menu { display: flex; flex-direction: row; align-items: center; width: auto; padding: 0; gap: var(--esp-2); }
+}

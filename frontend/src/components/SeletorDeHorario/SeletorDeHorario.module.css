@@ -1,0 +1,4 @@
+.seletor { display: grid; gap: var(--esp-6); }
+.subtitulo { font-size: var(--texto-md); margin-bottom: var(--esp-3); }
+.subtitulo::first-letter { text-transform: uppercase; }
+@media (min-width: 900px) { .seletor { grid-template-columns: minmax(300px, 380px) 1fr; } }

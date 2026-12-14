@@ -1,0 +1,5 @@
+.abas { display: flex; gap: var(--esp-1); border-bottom: 1px solid var(--cor-cinza-borda); }
+.aba { min-height: var(--alvo-toque); padding: 0 var(--esp-4); background: transparent; border: 0; border-bottom: 3px solid transparent; font-weight: 600; color: var(--cor-cinza-texto); }
+.aba[aria-selected='true'] { color: var(--cor-cinza-escuro); border-bottom-color: var(--cor-dourado); }
+.aba:hover { color: var(--cor-cinza-escuro); }
+.diaSemana::first-letter { text-transform: uppercase; }

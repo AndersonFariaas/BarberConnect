@@ -1,0 +1,6 @@
+.busca { display: grid; gap: var(--esp-3); color: var(--cor-cinza-escuro); background: var(--cor-branco); padding: var(--esp-4); border-radius: var(--raio-lg); box-shadow: var(--sombra-lg); }
+.campo { display: flex; flex-direction: column; gap: var(--esp-1); }
+.rotulo { font-size: var(--texto-xs); font-weight: 600; color: var(--cor-cinza-texto); text-transform: uppercase; letter-spacing: 0.04em; }
+.campo input, .campo select { min-height: var(--alvo-toque); border: 1px solid var(--cor-cinza-borda); border-radius: var(--raio); padding: 0 var(--esp-3); background: var(--cor-branco); }
+.botao { align-self: end; }
+@media (min-width: 768px) { .busca { grid-template-columns: 2fr 1.3fr auto; align-items: end; } }

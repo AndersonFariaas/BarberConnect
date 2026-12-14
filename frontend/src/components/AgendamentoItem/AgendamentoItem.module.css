@@ -1,0 +1,12 @@
+.item { display: flex; gap: var(--esp-4); background: var(--cor-branco); border-radius: var(--raio-lg); box-shadow: var(--sombra); padding: var(--esp-4); }
+.data { width: 56px; flex-shrink: 0; border-radius: var(--raio); background: var(--cor-grafite); color: var(--cor-branco); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--esp-2) 0; align-self: flex-start; }
+.dia { font-size: var(--texto-xl); font-weight: 700; line-height: 1; }
+.mes { font-size: var(--texto-xs); color: var(--cor-dourado); font-weight: 600; }
+.detalhes { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-2); align-items: center; }
+.horario { font-weight: 700; font-size: var(--texto-lg); font-variant-numeric: tabular-nums; }
+.servico { font-weight: 600; }
+.preco { font-weight: 400; color: var(--cor-cinza-texto); }
+.observacao { font-size: var(--texto-sm); font-style: italic; color: var(--cor-cinza-texto); }
+.cancelamento { font-size: var(--texto-sm); color: var(--cor-erro-texto); }
+.acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: var(--esp-3); }

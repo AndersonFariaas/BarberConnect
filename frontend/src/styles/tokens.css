@@ -1,0 +1,53 @@
+/* Identidade visual do BarberConnect (arquitetura.md §9.4). Contrastes conferidos para WCAG AA. */
+:root {
+  --cor-grafite: #151515;
+  --cor-cinza-escuro: #202020;
+  --cor-cinza-medio: #343434;
+  --cor-cinza-texto: #4b5563;      /* texto secundário sobre branco (≈ 7,6:1) */
+  --cor-cinza-borda: #d1d5db;
+  --cor-cinza-claro: #f3f4f6;
+  --cor-branco: #ffffff;
+  --cor-dourado: #c8a45d;          /* sobre fundo escuro ou com texto escuro */
+  --cor-dourado-claro: #f6efe0;
+  --cor-dourado-texto: #8b6b2e;    /* texto dourado sobre fundo claro (≈ 4,9:1) */
+  --cor-sucesso: #16a34a;
+  --cor-sucesso-texto: #15803d;
+  --cor-sucesso-fundo: #ecfdf3;
+  --cor-erro: #dc2626;
+  --cor-erro-texto: #b91c1c;
+  --cor-erro-fundo: #fef2f2;
+  --cor-aviso-texto: #92400e;
+  --cor-aviso-fundo: #fffbeb;
+  --cor-info-texto: #1e40af;
+  --cor-info-fundo: #eff6ff;
+
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-md: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.375rem;
+  --texto-2xl: 1.75rem;
+  --texto-3xl: clamp(2rem, 4vw + 1rem, 3.25rem);
+
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.25rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-10: 2.5rem;
+  --esp-12: 3rem;
+  --esp-16: 4rem;
+
+  --raio: 8px;
+  --raio-lg: 14px;
+  --sombra: 0 1px 2px rgb(0 0 0 / 6%), 0 2px 8px rgb(0 0 0 / 6%);
+  --sombra-lg: 0 10px 30px rgb(0 0 0 / 18%);
+  --foco: 0 0 0 3px var(--cor-dourado);
+  --alvo-toque: 44px;
+  --largura-max: 1200px;
+  --altura-navbar: 64px;
+  --transicao: 150ms ease;
+}

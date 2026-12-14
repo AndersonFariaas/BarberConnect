@@ -1,0 +1,5 @@
+.stat { background: var(--cor-branco); border-radius: var(--raio-lg); box-shadow: var(--sombra); padding: var(--esp-5); border-top: 3px solid var(--cor-cinza-borda); }
+.destaque { border-top-color: var(--cor-dourado); }
+.titulo { font-size: var(--texto-sm); color: var(--cor-cinza-texto); font-weight: 500; }
+.valor { font-size: var(--texto-2xl); font-weight: 700; margin-top: var(--esp-1); }
+.descricao { font-size: var(--texto-xs); color: var(--cor-cinza-texto); margin-top: var(--esp-1); }

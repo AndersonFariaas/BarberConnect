@@ -1,0 +1,26 @@
+.cabecalhoAcoes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-3); }
+.nomeBarbearia { font-weight: 600; }
+.checklist { display: flex; flex-direction: column; gap: var(--esp-2); list-style: none; padding: 0; }
+.checklist li { display: flex; gap: var(--esp-2); align-items: baseline; }
+.ok { color: var(--cor-sucesso-texto); font-weight: 700; }
+.pendente { color: var(--cor-erro-texto); font-weight: 700; }
+.cartaoBarbearia { display: flex; flex-direction: column; gap: var(--esp-5); }
+.cartaoBarbearia > hr { border: 0; border-top: 1px solid var(--cor-cinza-claro); }
+.servicos { display: grid; gap: var(--esp-2); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); border: 0; padding: 0; }
+.servicos legend { font-weight: 600; font-size: var(--texto-sm); margin-bottom: var(--esp-2); }
+.dia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); padding: var(--esp-4) 0; border-bottom: 1px solid var(--cor-cinza-claro); align-items: end; }
+.diaSalvar, .diaErro { grid-column: 1 / -1; }
+.dia:last-child { border-bottom: 0; }
+.diaNome { font-weight: 700; align-self: center; }
+@media (min-width: 900px) {
+}
+@media (min-width: 640px) {
+  .dia { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+  .diaNome { grid-column: 1 / 3; }
+  .diaAberto { grid-column: 3 / -1; }
+  .diaSalvar { grid-column: auto; }
+}
+@media (min-width: 1280px) {
+  .dia { grid-template-columns: 110px 100px repeat(4, minmax(0, 1fr)) auto; }
+  .diaNome, .diaAberto { grid-column: auto; }
+}

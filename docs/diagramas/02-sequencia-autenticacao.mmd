@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant FE as Frontend (AuthContext)
+    participant API as AuthController / AuthService
+    participant DB as MySQL
+    FE->>API: POST /api/auth/login { email, senha }
+    API->>API: Limitador de tentativas (e-mail + IP)
+    API->>DB: busca usuário por e-mail normalizado
+    API->>API: BCrypt.matches(senha, senha_hash) e ativo = true
+    API-->>FE: 200 { token (JWT HS256), expiraEm, usuario }
+    FE->>FE: guarda token e expiraEm, redireciona pelo perfil
+    FE->>API: GET /api/... (Authorization: Bearer token)
+    API->>API: Resource Server valida assinatura, exp e iss
+    API->>DB: carrega usuário pelo "sub" (confere ativo, papel atual e iat ≥ senha_alterada_em)
+    API-->>FE: 200 / 401 / 403

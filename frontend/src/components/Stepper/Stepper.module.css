@@ -1,0 +1,10 @@
+.etapas { display: flex; gap: var(--esp-2); overflow-x: auto; padding-bottom: var(--esp-2); }
+.etapa { display: flex; align-items: center; gap: var(--esp-2); font-size: var(--texto-sm); color: var(--cor-cinza-texto); white-space: nowrap; }
+.etapa:not(:last-child)::after { content: ''; width: 20px; height: 2px; background: var(--cor-cinza-borda); margin-left: var(--esp-1); }
+.numero { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--cor-cinza-claro); border: 1px solid var(--cor-cinza-borda); }
+.atual { color: var(--cor-cinza-escuro); font-weight: 600; }
+.atual .numero { background: var(--cor-dourado); border-color: var(--cor-dourado); color: var(--cor-grafite); }
+.feita .numero { background: var(--cor-cinza-escuro); border-color: var(--cor-cinza-escuro); color: var(--cor-branco); }
+.rotulo { display: none; }
+.atual .rotulo { display: inline; }
+@media (min-width: 768px) { .rotulo { display: inline; } .etapa:not(:last-child)::after { width: 32px; } }

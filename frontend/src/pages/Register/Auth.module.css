@@ -1,0 +1,11 @@
+.titulo { font-size: var(--texto-2xl); text-align: center; }
+.subtitulo { text-align: center; color: var(--cor-cinza-texto); margin: var(--esp-2) 0 var(--esp-6); font-size: var(--texto-sm); }
+.rodape { text-align: center; margin-top: var(--esp-6); font-size: var(--texto-sm); }
+.perfis { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-2); border: 0; padding: 0; }
+.perfis legend { font-weight: 600; font-size: var(--texto-sm); margin-bottom: var(--esp-2); }
+.perfil { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--cor-cinza-borda); border-radius: var(--raio); padding: var(--esp-3); cursor: pointer; font-size: var(--texto-sm); }
+.perfil:has(input:checked) { border-color: var(--cor-grafite); background: var(--cor-dourado-claro); box-shadow: inset 0 0 0 1px var(--cor-grafite); }
+.perfil:has(input:focus-visible) { box-shadow: var(--foco); }
+.perfil input { position: absolute; opacity: 0; pointer-events: none; }
+.perfil strong { font-size: var(--texto-md); }
+.perfil span { color: var(--cor-cinza-texto); }

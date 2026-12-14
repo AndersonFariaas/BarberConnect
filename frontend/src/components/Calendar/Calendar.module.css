@@ -1,0 +1,13 @@
+.calendario { width: 100%; max-width: 380px; }
+.topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--esp-3); }
+.mes { font-size: var(--texto-md); }
+.mes::first-letter { text-transform: uppercase; }
+.navegar { width: var(--alvo-toque); height: var(--alvo-toque); border-radius: var(--raio); border: 1px solid var(--cor-cinza-borda); background: var(--cor-branco); font-size: 1.4rem; }
+.navegar:disabled { opacity: 0.4; cursor: not-allowed; }
+.grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.semana { text-align: center; font-size: var(--texto-xs); color: var(--cor-cinza-texto); font-weight: 600; padding: var(--esp-1) 0; }
+.dia { aspect-ratio: 1; min-height: 40px; border-radius: var(--raio); border: 1px solid transparent; background: transparent; color: #9ca3af; font-weight: 500; }
+.dia:disabled { cursor: not-allowed; text-decoration: line-through; text-decoration-color: #d1d5db; }
+.livre { background: var(--cor-dourado-claro); color: var(--cor-cinza-escuro); border-color: #ead9b5; text-decoration: none; }
+.livre:hover:not(:disabled) { border-color: var(--cor-dourado-texto); }
+.escolhido, .escolhido:hover:not(:disabled) { background: var(--cor-grafite); color: var(--cor-branco); border-color: var(--cor-grafite); }

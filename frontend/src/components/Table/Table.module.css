@@ -1,0 +1,21 @@
+/* A troca cartões ↔ tabela depende da largura do próprio bloco (container query), não da
+   janela: no painel, o menu lateral ocupa parte da tela. */
+.envoltorio { width: 100%; container-type: inline-size; }
+.tabela { width: 100%; font-size: var(--texto-sm); }
+.tabela thead { display: none; }
+.tabela tr { display: block; background: var(--cor-branco); border-radius: var(--raio); box-shadow: var(--sombra); padding: var(--esp-3) var(--esp-4); margin-bottom: var(--esp-3); }
+.tabela td { display: flex; justify-content: space-between; gap: var(--esp-4); padding: var(--esp-1) 0; text-align: right; }
+.tabela td::before { content: attr(data-label); font-weight: 600; color: var(--cor-cinza-texto); text-align: left; }
+.tabela td:empty { display: none; }
+.valor { min-width: 0; overflow-wrap: anywhere; }
+@container (min-width: 720px) {
+  .rolagem { overflow-x: auto; background: var(--cor-branco); border-radius: var(--raio-lg); box-shadow: var(--sombra); }
+  .tabela thead { display: table-header-group; }
+  .tabela tr { display: table-row; box-shadow: none; border-radius: 0; padding: 0; margin: 0; }
+  .tabela tbody tr { border-top: 1px solid var(--cor-cinza-claro); }
+  .tabela tbody tr:hover { background: #fafafa; }
+  .tabela th { text-align: left; padding: var(--esp-3) var(--esp-4); color: var(--cor-cinza-texto); font-weight: 600; background: #fafafa; white-space: nowrap; }
+  .tabela td { display: table-cell; text-align: left; padding: var(--esp-3) var(--esp-4); vertical-align: middle; }
+  .tabela td::before { content: none; }
+  .tabela .direita { text-align: right; }
+}

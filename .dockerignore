@@ -1,0 +1,15 @@
+# Contexto de build das imagens (docker compose --profile app). Nada de segredos, dependências
+# locais ou artefatos gerados: as imagens compilam tudo do zero.
+.git
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/coverage
+**/target
+**/uploads
+**/*.log
+.idea
+.vscode
+docs

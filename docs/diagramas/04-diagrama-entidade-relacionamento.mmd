@@ -1,0 +1,117 @@
+erDiagram
+    USUARIOS ||--o{ BARBEARIAS : "é proprietário de"
+    USUARIOS ||--o{ BARBEIROS : "atua como"
+    BARBEARIAS ||--o{ BARBEIROS : "tem"
+    BARBEARIAS ||--o{ SERVICOS : "oferece"
+    BARBEARIAS ||--o{ HORARIOS_FUNCIONAMENTO : "funciona em"
+    BARBEIROS ||--o{ BARBEIRO_SERVICOS : "executa"
+    SERVICOS ||--o{ BARBEIRO_SERVICOS : "é executado por"
+    BARBEIROS ||--o{ DISPONIBILIDADES : "tem bloqueios"
+    USUARIOS ||--o{ DISPONIBILIDADES : "registrou"
+    USUARIOS ||--o{ AGENDAMENTOS : "agenda (cliente)"
+    BARBEARIAS ||--o{ AGENDAMENTOS : "recebe"
+    BARBEIROS ||--o{ AGENDAMENTOS : "atende"
+    SERVICOS ||--o{ AGENDAMENTOS : "é prestado em"
+
+    USUARIOS {
+        bigint id PK
+        varchar nome
+        varchar email UK
+        varchar senha_hash
+        varchar telefone
+        varchar role "CLIENTE|BARBEIRO|PROPRIETARIO|ADMIN"
+        boolean ativo
+        boolean deve_alterar_senha
+        datetime senha_alterada_em
+        datetime termos_aceitos_em
+        datetime data_criacao
+        datetime data_atualizacao
+    }
+    BARBEARIAS {
+        bigint id PK
+        bigint proprietario_id FK
+        varchar nome
+        varchar descricao
+        varchar telefone
+        varchar email
+        varchar endereco
+        varchar numero
+        varchar complemento
+        varchar bairro
+        varchar cidade
+        char estado
+        char cep
+        varchar imagem
+        varchar status "ATIVA|INATIVA|SUSPENSA"
+        datetime data_criacao
+        datetime data_atualizacao
+    }
+    BARBEIROS {
+        bigint id PK
+        bigint usuario_id FK
+        bigint barbearia_id FK
+        varchar descricao
+        varchar especialidade
+        boolean ativo
+        datetime data_criacao
+        datetime data_atualizacao
+    }
+    SERVICOS {
+        bigint id PK
+        bigint barbearia_id FK
+        varchar nome
+        varchar descricao
+        decimal preco
+        smallint duracao_minutos
+        boolean ativo
+        datetime data_criacao
+        datetime data_atualizacao
+    }
+    BARBEIRO_SERVICOS {
+        bigint barbeiro_id PK, FK
+        bigint servico_id PK, FK
+    }
+    HORARIOS_FUNCIONAMENTO {
+        bigint id PK
+        bigint barbearia_id FK
+        tinyint dia_semana "1=seg ... 7=dom"
+        time hora_abertura
+        time hora_fechamento
+        time intervalo_inicio
+        time intervalo_fim
+        boolean ativo
+        datetime data_criacao
+        datetime data_atualizacao
+    }
+    DISPONIBILIDADES {
+        bigint id PK
+        bigint barbeiro_id FK
+        date data
+        time hora_inicio
+        time hora_fim
+        varchar tipo "BLOQUEIO|FOLGA"
+        varchar motivo
+        bigint criado_por_id FK
+        datetime data_criacao
+    }
+    AGENDAMENTOS {
+        bigint id PK
+        bigint cliente_id FK
+        bigint barbearia_id FK
+        bigint barbeiro_id FK
+        bigint servico_id FK
+        date data
+        time horario_inicio
+        time horario_fim
+        decimal preco_registrado
+        smallint duracao_registrada
+        varchar status "PENDING|CONFIRMED|COMPLETED|CANCELLED|NO_SHOW"
+        varchar observacao
+        varchar cancelado_por
+        varchar motivo_cancelamento
+        datetime data_cancelamento
+        int versao
+        tinyint slot_ocupado "coluna gerada"
+        datetime data_criacao
+        datetime data_atualizacao
+    }

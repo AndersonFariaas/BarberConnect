@@ -1,0 +1,19 @@
+flowchart TD
+    H["/ (Home)"] --> B["/barbearias<br/>pesquisa + filtros"]
+    H --> L["/login"]
+    H --> R["/cadastro"]
+    H --> RP["/cadastro?perfil=proprietario<br/>(Cadastre sua barbearia)"]
+    B --> D["/barbearias/:id<br/>detalhes"]
+    D --> W["/barbearias/:id/agendar<br/>wizard"]
+    W -- "confirmar sem login" --> L
+    L -- "redirect seguro" --> W
+    W -- "sucesso" --> CA["/cliente/agendamentos"]
+    L --> RED{"perfil?"}
+    R --> RED
+    RP --> RED
+    RED -- "deveAlterarSenha" --> AS["/alterar-senha"]
+    RED -- CLIENTE --> C["/cliente"]
+    RED -- BARBEIRO --> BB["/barbeiro"]
+    RED -- PROPRIETARIO --> P["/proprietario"]
+    RED -- ADMIN --> A["/admin"]
+    P -- "sem barbearia" --> PB["/proprietario/barbearias<br/>(cadastre a primeira)"]

@@ -1,0 +1,27 @@
+# --- Segredos e ambiente (nunca versionar) ---
+.env
+.env.*
+!.env.example
+
+# --- Java / Maven ---
+backend/target/
+*.class
+hs_err_pid*
+
+# --- Node / Vite ---
+node_modules/
+frontend/dist/
+coverage/
+
+# --- Uploads locais de imagens ---
+uploads/
+
+# --- Logs ---
+*.log
+
+# --- IDEs e sistema operacional ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,80 @@
+# =====================================================================
+# BarberConnect API — configuração comum a todos os perfis.
+# Segredos e dados de ambiente vêm de variáveis de ambiente (nunca deste arquivo).
+# =====================================================================
+spring:
+  application:
+    name: barberconnect
+  datasource:
+    url: ${DB_URL:jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:barberconnect}?connectionTimeZone=UTC&characterEncoding=UTF-8}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # o schema é do Flyway; o Hibernate só confere
+    properties:
+      hibernate:
+        # Sem hibernate.jdbc.time_zone: ele converteria também TIME e DATE, que guardam hora de
+        # parede da barbearia (ADR-06). Os carimbos de auditoria (Instant ↔ DATETIME) ficam em UTC
+        # pelo driver, com connectionTimeZone=UTC na URL. Conferido em FusoHorarioIT.
+        type:
+          preferred_instant_jdbc_type: TIMESTAMP
+  flyway:
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiracao-minutos: ${JWT_EXPIRATION_MINUTES:240}
+    emissor: barberconnect
+  seguranca:
+    bcrypt-custo: 12
+    login:
+      max-tentativas: 5
+      janela-minutos: 15
+    cadastro:
+      max-tentativas: 10
+      janela-minutos: 15
+    cors-origens-permitidas: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_PASSWORD:}
+  upload:
+    diretorio: ${UPLOAD_DIR:./uploads}
+  agenda:
+    passo-minutos: 15
+    antecedencia-minima-minutos: 30
+    horizonte-dias: 60
+    prazo-cancelamento-horas: 2
+    max-futuros-por-cliente: 5
+    fuso: America/Sao_Paulo
+
+logging:
+  level:
+    org.hibernate.SQL: warn
+    # Aviso repetido de que hibernate.type.preferred_instant_jdbc_type é "incubadora";
+    # a configuração é intencional (Instant ↔ TIMESTAMP), então o aviso só polui o log.
+    org.hibernate.orm.incubating: error

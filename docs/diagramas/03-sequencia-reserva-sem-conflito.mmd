@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant C1 as Cliente A
+    participant C2 as Cliente B
+    participant S as AgendamentoService (@Transactional READ_COMMITTED)
+    participant DB as MySQL (InnoDB)
+    C1->>S: POST /agendamentos (barbeiro 7, 10:00)
+    C2->>S: POST /agendamentos (barbeiro 7, 10:15)
+    S->>DB: [Tx A] SELECT * FROM barbeiros WHERE id=7 FOR UPDATE
+    S->>DB: [Tx B] SELECT * FROM barbeiros WHERE id=7 FOR UPDATE (aguarda)
+    S->>DB: [Tx A] valida regras + conflito (nenhum) → INSERT 10:00–10:45
+    S->>DB: [Tx A] COMMIT (libera o lock)
+    DB-->>S: [Tx B] obtém o lock
+    S->>DB: [Tx B] conflito? 10:15–11:00 sobrepõe 10:00–10:45 → SIM
+    S-->>C2: 409 "Este horário acabou de ser reservado. Escolha outro."
+    S-->>C1: 201 CONFIRMED

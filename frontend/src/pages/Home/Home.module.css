@@ -1,0 +1,19 @@
+.hero { background: radial-gradient(ellipse at top right, #2d2a22 0%, var(--cor-grafite) 55%); color: var(--cor-branco); padding: var(--esp-12) 0 var(--esp-16); }
+.heroInterno { display: flex; flex-direction: column; gap: var(--esp-5); max-width: 880px; }
+.selo { align-self: flex-start; color: var(--cor-dourado); border: 1px solid #4a3f28; border-radius: 999px; padding: var(--esp-1) var(--esp-3); font-size: var(--texto-sm); }
+.titulo { color: var(--cor-branco); font-size: var(--texto-3xl); letter-spacing: -0.02em; }
+.titulo span { color: var(--cor-dourado); }
+.subtitulo { color: #d1d5db; font-size: var(--texto-lg); max-width: 60ch; }
+.secao { padding-top: var(--esp-12); padding-bottom: var(--esp-12); }
+.como { background: var(--cor-branco); padding: var(--esp-12) 0; }
+.passos { display: grid; gap: var(--esp-6); margin-top: var(--esp-6); }
+.passo { display: flex; flex-direction: column; gap: var(--esp-2); }
+.passo p { color: var(--cor-cinza-texto); }
+.numero { width: 40px; height: 40px; border-radius: 50%; background: var(--cor-grafite); color: var(--cor-dourado); display: grid; place-items: center; font-weight: 700; }
+.beneficios { display: grid; gap: var(--esp-6); }
+.beneficio { background: var(--cor-branco); border-radius: var(--raio-lg); box-shadow: var(--sombra); padding: var(--esp-8); display: flex; flex-direction: column; gap: var(--esp-4); align-items: flex-start; }
+.beneficio ul { padding-left: var(--esp-5); display: flex; flex-direction: column; gap: var(--esp-2); color: var(--cor-cinza-texto); }
+.escuro { background: var(--cor-grafite); color: var(--cor-branco); }
+.escuro h3 { color: var(--cor-dourado); }
+.escuro ul { color: #d1d5db; }
+@media (min-width: 768px) { .passos, .beneficios { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }

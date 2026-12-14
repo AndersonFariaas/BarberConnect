@@ -1,0 +1,92 @@
+# BarberConnect — ambiente local
+#
+# Desenvolvimento (API com ./mvnw e frontend com npm run dev, fora de contêineres):
+#   cp .env.example .env        (preencha as senhas e o JWT_SECRET)
+#   docker compose up -d mysql
+#
+# Demonstração completa em contêineres (MySQL + API + frontend de produção, com os dados de
+# demonstração do perfil dev): frontend em http://localhost:4173, API em http://localhost:8080/api
+#   docker compose --profile app up -d --build
+#   docker compose --profile app down        (para tudo; os dados ficam no volume)
+#
+# O schema NÃO é criado aqui: o Flyway da API aplica database/migrations no banco vazio.
+
+name: barberconnect
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: barberconnect-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no arquivo .env}
+      MYSQL_DATABASE: ${DB_NAME:-barberconnect}
+      MYSQL_USER: ${DB_USERNAME:?defina DB_USERNAME no arquivo .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no arquivo .env}
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      # Carimbos de auditoria em UTC; regras de agenda usam America/Sao_Paulo na aplicação
+      - --default-time-zone=+00:00
+    ports:
+      # Exposto apenas na própria máquina (não na rede local)
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # ------------------------------------------------------------------ ambiente de demonstração
+  api:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    # Só as variáveis de que a API precisa (a senha de root do MySQL não entra no contêiner)
+    environment:
+      # dev = dados de demonstração e Swagger; nunca use este serviço como produção
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-barberconnect}
+      DB_USERNAME: ${DB_USERNAME:-}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      # sem JWT_SECRET a API não sobe (falha rápida, com mensagem no log)
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-240}
+      CORS_ALLOWED_ORIGINS: http://localhost:4173
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - uploads_data:/app/uploads
+
+  web:
+    profiles: ["app"]
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080/api
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      # origem liberada na Content-Security-Policy para chamadas à API e imagens enviadas
+      API_ORIGIN: http://localhost:8080
+    ports:
+      - "127.0.0.1:4173:80"
+
+volumes:
+  mysql_data:
+  uploads_data:

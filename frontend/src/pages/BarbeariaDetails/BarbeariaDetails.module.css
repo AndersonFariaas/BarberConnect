@@ -1,0 +1,20 @@
+.topo { background: var(--cor-grafite); color: var(--cor-branco); padding: var(--esp-8) 0; }
+.topoInterno { display: grid; gap: var(--esp-6); align-items: center; }
+.imagem { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio-lg); background: var(--cor-cinza-escuro); }
+.resumo { display: flex; flex-direction: column; gap: var(--esp-3); align-items: flex-start; }
+.nome { color: var(--cor-branco); font-size: var(--texto-3xl); }
+.local { color: var(--cor-dourado); font-weight: 600; }
+.descricao { color: #d1d5db; max-width: 60ch; }
+.aviso { color: #d1d5db; font-size: var(--texto-sm); }
+.colunas { display: grid; gap: var(--esp-8); }
+.subtitulo { font-size: var(--texto-lg); margin-bottom: var(--esp-3); }
+.horarios { display: flex; flex-direction: column; }
+.linhaHorario { display: flex; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-2) 0; border-bottom: 1px solid var(--cor-cinza-claro); font-size: var(--texto-sm); }
+.linhaHorario dt { font-weight: 600; white-space: nowrap; }
+.linhaHorario dd { text-align: right; font-variant-numeric: tabular-nums; }
+.pausa { display: block; font-size: var(--texto-xs); color: var(--cor-cinza-texto); }
+.endereco { font-style: normal; line-height: 1.7; font-size: var(--texto-sm); }
+@media (min-width: 900px) {
+  .topoInterno { grid-template-columns: 1.1fr 1fr; }
+  .colunas { grid-template-columns: 1fr 360px; align-items: start; }
+}

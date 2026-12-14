@@ -1,0 +1,4 @@
+.loading { display: flex; align-items: center; justify-content: center; gap: var(--esp-3); padding: var(--esp-10) var(--esp-4); color: var(--cor-cinza-texto); }
+.compacto { padding: var(--esp-4); }
+.spinner { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--cor-cinza-borda); border-top-color: var(--cor-dourado-texto); animation: girar 0.8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
